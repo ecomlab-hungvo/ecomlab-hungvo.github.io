@@ -55,7 +55,7 @@ Before any source text enters `content/`:
 | Courses `courses.html` | `src/pages/courses.astro`: one card per published course in `content/courses/*/course.json` |
 | A course page | `src/components/CoursePage.astro`, from `course.json` + the lesson files |
 | A lesson page | `src/pages/[...page].astro`, from one file in `content/courses/<id>/lessons/` |
-| Resources `resources.html` | `src/pages/resources.astro` + `public/data/resources.json` (Notion links, topic filter) |
+| Resources `resources.html` | `src/pages/resources.astro` + `public/data/resources.json` (Notion and Google Sheets links, topic filter) |
 | Feedback `feedback.html` | `src/pages/feedback.astro` + `public/assets/js/feedback.js` (Google Form, topic preselected by `?about=`) |
 
 Shared: `src/layouts/Base.astro` (head, header, footer, scripts). Styles: `public/assets/css/style.css`. Scripts: `public/assets/js/` (`main.js` language/icons/reveals, `theme.js` background/dark zones, `agenda.js` lesson agenda, `data.js` resources/testimonials, `sim.js` profit simulator, `feedback.js`).

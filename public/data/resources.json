@@ -1,5 +1,23 @@
 [
   {
+    "title_vi": "Bảng theo dõi dự án phát triển sản phẩm mới (NPD)",
+    "title_en": "NPD project tracker",
+    "summary_vi": "Đưa một sản phẩm mới đi qua 5 giai đoạn, từ tìm ý tưởng đến ra mắt. Nhập ngày bắt đầu, đánh dấu từng việc, và bảng tự tính tiến độ, ngày ra mắt và chi phí.",
+    "summary_en": "Take a new product through 5 stages, from finding ideas to launch. Enter a start date, tick off each task, and the sheet works out progress, launch date and cost.",
+    "topic": "Supply chain",
+    "type": "Template",
+    "url": "https://docs.google.com/spreadsheets/d/1tUd7JjevqB5Oc07d74yKCCyi-0kKRLBaAuwahAjI3yk/edit?gid=1#gid=1"
+  },
+  {
+    "title_vi": "Checklist hằng ngày cho Amazon: FBA & FBM",
+    "title_en": "Amazon daily checklist: FBA & FBM",
+    "summary_vi": "Mỗi sáng đi hết danh sách kiểm tra theo thứ tự. Gặp vấn đề thì làm theo hướng xử lý và ghi vào nhật ký sự cố. Thứ Sáu và ngày sale có thêm danh sách riêng.",
+    "summary_en": "Go down the daily checks in order every morning. Found a problem? Follow the fix and log it in the issue log. Fridays and deal days get their own extra list.",
+    "topic": "Ecommerce",
+    "type": "Checklist",
+    "url": "https://app.notion.com/p/Amazon-Daily-Checklist-FBA-FBM-4272812cc11b81139307e75944f4384d"
+  },
+  {
     "title_vi": "Ghi chú học tập: Slide theo phong cách tư vấn",
     "title_en": "Study notes: Slide decks in the consulting style",
     "summary_vi": "Làm một bộ slide kiểu tư vấn qua ba bước: chốt mạch câu chuyện, dựng từng slide, rồi trình bày với slide là công cụ hỗ trợ.",

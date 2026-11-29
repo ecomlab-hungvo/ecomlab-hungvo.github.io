@@ -76,7 +76,7 @@
           '<span class="res-type">' + both(r.type, TYPES[r.type]) + '</span></span>' +
           '<h2 class="res-h">' + both(r.title_en, r.title_vi) + '</h2>' +
           '<p class="res-p">' + both(r.summary_en, r.summary_vi) + '</p>' +
-          '<span class="res-out">Notion <span aria-hidden="true">&#8599;</span><span class="sr-only">' + both('(opens in a new tab)', '(mở trong thẻ mới)') + '</span></span>' +
+          '<span class="res-out">' + (/docs\.google\.com\/spreadsheets/.test(r.url) ? 'Google Sheets' : 'Notion') + ' <span aria-hidden="true">&#8599;</span><span class="sr-only">' + both('(opens in a new tab)', '(mở trong thẻ mới)') + '</span></span>' +
           '</a></li>';
       }).join('');
       rFilter.querySelectorAll('button').forEach(function (b) {
