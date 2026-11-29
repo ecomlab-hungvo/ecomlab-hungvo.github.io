@@ -2893,3 +2893,10 @@ a.lcard:hover .lcard-ico { transform: rotate(-10deg) scale(1.12); }
 .lx-takeaways .lx-text ol li:last-child { font-weight: 600; }
 .lx-callout { margin-top: 16px; }
 @media (max-width: 599px) { .lx-text table { display: block; overflow-x: auto; } }
+
+/* Bar charts: a segment too thin for its number shows the number just below the bar */
+.v-bar:has(.v-seg--tiny) { overflow: visible; margin-bottom: 20px; }
+.v-bar:has(.v-seg--tiny) .v-seg:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.v-bar:has(.v-seg--tiny) .v-seg:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.v-seg--tiny { position: relative; }
+.v-seg--tiny em { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-style: normal; color: var(--text-primary); white-space: nowrap; }
