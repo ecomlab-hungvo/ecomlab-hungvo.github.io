@@ -2905,3 +2905,43 @@ a.lcard:hover .lcard-ico { transform: rotate(-10deg) scale(1.12); }
 .v-bar-row > p { gap: 12px; }
 .v-bar-row > p > span:first-child { white-space: nowrap; }
 .v-bar-row > p > span:last-child { text-align: right; }
+
+/* Combo chart: cost in columns (left axis), time as a line (right axis) */
+.combo { display: block; width: 100%; max-width: 720px; height: auto; margin: 8px auto 0; overflow: visible; font-family: var(--font-body); }
+.combo-grid path { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 4; }
+.combo-axis { fill: none; stroke: var(--border-control); stroke-width: 1; }
+.combo-tick text { font: 500 11px var(--font-mono); fill: var(--text-muted); }
+.combo-tick--left text { text-anchor: end; }
+.combo-tick--right text { text-anchor: start; fill: var(--accent-text); }
+.combo-title { font: 600 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; fill: var(--text-muted); text-anchor: middle; }
+.combo-title--time { fill: var(--accent-text); }
+.combo-bars rect { fill: var(--surface-dark); }
+.combo-money text { font: 700 12px var(--font-mono); fill: var(--text-primary); text-anchor: middle; }
+.combo-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.combo-dots circle { fill: var(--primary); stroke: var(--surface-elevated); stroke-width: 2; }
+.combo-weeks text { font: 700 12px var(--font-mono); fill: var(--accent-text); text-anchor: middle; paint-order: stroke; stroke: var(--surface-elevated); stroke-width: 4px; stroke-linejoin: round; }
+.combo-x text { font: 700 12px var(--font-mono); fill: var(--text-primary); text-anchor: middle; }
+.combo-x--name text { font: 500 11px var(--font-body); fill: var(--text-muted); }
+.combo-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: var(--fs-sm); color: var(--text-muted); }
+.combo-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.combo-key { display: inline-block; flex: none; }
+.combo-key--bar { width: 14px; height: 14px; border-radius: 3px; background: var(--surface-dark); }
+.combo-key--line { width: 22px; height: 3px; border-radius: 2px; background: var(--primary); }
+.js [data-reveal] .combo-bars rect { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; transition: transform .7s var(--ease, ease); transition-delay: calc(var(--i) * 140ms); }
+.js [data-reveal].is-on .combo-bars rect { transform: scaleY(1); }
+.js [data-reveal] .combo-line { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.2s ease .7s; }
+.js [data-reveal].is-on .combo-line { stroke-dashoffset: 0; }
+.js [data-reveal] .combo-dots, .js [data-reveal] .combo-weeks, .js [data-reveal] .combo-money { opacity: 0; transition: opacity .4s ease 1.6s; }
+.js [data-reveal].is-on .combo-dots, .js [data-reveal].is-on .combo-weeks, .js [data-reveal].is-on .combo-money { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .combo-bars rect, .js [data-reveal] .combo-line, .js [data-reveal] .combo-dots, .js [data-reveal] .combo-weeks, .js [data-reveal] .combo-money { transform: none; stroke-dashoffset: 0; opacity: 1; transition: none; }
+}
+@media (max-width: 599px) {
+  .combo-tick text { font-size: 18px; }
+  .combo-title { font-size: 14px; letter-spacing: 0; }
+  .combo-money text, .combo-weeks text { font-size: 16px; }
+  .combo-x text { font-size: 19px; }
+  .combo-x--name { display: none; }
+}
+.combo-stages { display: none; margin-top: 6px; font: 500 var(--fs-label)/1.5 var(--font-mono); color: var(--text-muted); text-align: center; }
+@media (max-width: 599px) { .combo-stages { display: block; } }
