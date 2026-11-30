@@ -1,5 +1,14 @@
 [
   {
+    "title_vi": "Quản lý tồn kho theo ABC-XYZ (mẫu)",
+    "title_en": "ABC-XYZ inventory manager (template)",
+    "summary_vi": "Chia SKU theo doanh số (ABC) và độ ổn định của nhu cầu (XYZ). Bảng chỉ ra mã nào cần đặt thêm, mã nào đang tồn quá nhiều, và cách xử lý từng nhóm.",
+    "summary_en": "Sort your SKUs by sales volume (ABC) and how steady demand is (XYZ). The sheet shows what to reorder, what is overstocked, and what to do with each group.",
+    "topic": "Supply chain",
+    "type": "Template",
+    "url": "https://docs.google.com/spreadsheets/d/1DsAB_er0O8NwzaY_Khay2GGRa4n8T4CmmOt0HojqZdI/edit?gid=2#gid=2"
+  },
+  {
     "title_vi": "Bảng theo dõi dự án phát triển sản phẩm mới (NPD)",
     "title_en": "NPD project tracker",
     "summary_vi": "Đưa một sản phẩm mới đi qua 5 giai đoạn, từ tìm ý tưởng đến ra mắt. Nhập ngày bắt đầu, đánh dấu từng việc, và bảng tự tính tiến độ, ngày ra mắt và chi phí.",
