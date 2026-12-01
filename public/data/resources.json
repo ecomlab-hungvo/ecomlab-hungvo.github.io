@@ -2,8 +2,8 @@
   {
     "title_vi": "Dự báo nhu cầu với 4 phương pháp (mẫu)",
     "title_en": "Demand forecast with 4 methods (template)",
-    "summary_vi": "Chạy 4 cách dự báo cho từng SKU: trung bình động, san bằng mũ, Holt và Winter. Bảng đo độ sai số và chọn cách chính xác nhất cho từng mã.",
-    "summary_en": "Run 4 forecasting methods on every SKU: moving average, exponential smoothing, Holt and Winter. The sheet measures the error and picks the most accurate one for each SKU.",
+    "summary_vi": "Chạy 4 cách dự báo cho từng SKU: trung bình động, san bằng mũ, Holt và Winter. Bảng đo độ sai số và chọn cách chính xác nhất cho từng mã. Dữ liệu mẫu, không phải số liệu thật.",
+    "summary_en": "Run 4 forecasting methods on every SKU: moving average, exponential smoothing, Holt and Winter. The sheet measures the error and picks the most accurate one for each SKU. Sample data, not real figures.",
     "topic": "Supply chain",
     "type": "Template",
     "url": "https://docs.google.com/spreadsheets/d/1Qqz4aaOAUHcnvIme4-3h-MUEd0pmVenJreFw8izpCWE/edit?gid=5#gid=5"
