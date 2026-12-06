@@ -2946,33 +2946,35 @@ a.lcard:hover .lcard-ico { transform: rotate(-10deg) scale(1.12); }
 .combo-stages { display: none; margin-top: 6px; font: 500 var(--fs-label)/1.5 var(--font-mono); color: var(--text-muted); text-align: center; }
 @media (max-width: 599px) { .combo-stages { display: block; } }
 
-/* Home hero illustration (2026-12-06, layered build from the /design canvas "Ecom LAB hero motion").
-   Headline on the left, the order's journey on the right, built from real layers: five islands cut along their
-   slab edges, the ship, the plane, the cart bubble, the roads and a light-only layer.
-   Sequence (seconds): 0.5 the word "happens" kicks and fires a spark at the farm · 0.85-2.05 islands drop in route
-   order with a shadow, a squash and a puff of dust · 0.9-3.3 the roads light up left to right · 1.3 the ship sails
-   in · 1.6 the plane flies in · 2.7 the cart pops · 3.0 pins, route and flowing light · 3.3 the mascot rides.
+/* Home hero illustration (2026-12-06, from the /design canvas "Ecom LAB hero motion", version "Drop-in build + living chain").
+   Headline on the left, the order's journey on the right, built from real layers in three depths: shadows (back),
+   roads, light and islands (middle), ship, cart, plane and pins (front).
+   Opening (seconds): 0-3.6 the camera glides out from the factory, each depth at its own pace · 0.5 the word "happens"
+   kicks and fires a spark at the farm · 0.85-2.05 islands drop in route order, each with its own shadow darkening under
+   it, a squash and a puff of dust · 0.9-3.3 the roads light up · 1.3 the ship sails in · 1.8 the plane starts flying ·
+   2.7 the cart pops · 3.0 pins and flowing light · 3.3 the parcel starts riding the roads.
+   Then it keeps living: plane, ship, smoke, light, parcel, a slow hand-held drift, labels in turn.
    Nothing moves until main.js adds .is-playing; without JS or with reduced motion the finished picture shows. */
 .hero--home { overflow-x: clip; }
-.hero-split { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 24px; align-items: center; }
+/* The picture takes about half the screen: a narrow headline column, a wide picture column that runs on toward the right edge */
+.hero-split { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 24px; align-items: center; width: 100%; }
 .hero-split .hero-eyebrow { text-align: left; }
-.hero-split h1 { text-align: left; margin: 0; max-width: 9.5em; font-size: clamp(48px, 5.6vw, 84px); }
+.hero-split h1 { text-align: left; margin: 0; max-width: 9.5em; font-size: clamp(40px, 4vw, 51px); }
 .hero-art { position: relative; z-index: 2; margin: 0; cursor: default; }
 .hero-stage { position: relative; aspect-ratio: 1672 / 941; container-type: inline-size; }
+.hero-drift, .hero-cam { position: absolute; inset: 0; }
+.hero-cam { transform-origin: 22.7% 35.07%; }
 .hl { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); max-width: none; }
 img.hl { display: block; }
-.hl-shade { border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 26, 18, .45), transparent); opacity: 0; }
-.hl-dust { border-radius: 50%; background: radial-gradient(closest-side, rgba(247, 242, 232, .95), transparent); opacity: 0; }
+.hl-dust, .hl-smoke { border-radius: 50%; background: radial-gradient(closest-side, rgba(247, 242, 232, .95), rgba(247, 242, 232, 0)); opacity: 0; }
 .hl-drop { transform-origin: 50% 85%; }
-.hl-ship { transform-origin: 50% 90%; }
+.hl-ship, .hl-ship-sail, .hl-ship-bob { transform-origin: 50% 90%; }
+.hl-ship-sail, .hl-ship-bob { display: block; width: 100%; height: 100%; }
 .hl-cart { transform-origin: 50% 100%; }
 .hl-glow { mix-blend-mode: screen; opacity: 0; }
-.hero-art-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.hero-route-line { fill: none; stroke: var(--primary); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 12; opacity: .8; }
-.hero-mascot-hop { animation: mascot-hop .5s ease-in-out infinite; }
-.js .hero-art:not(.is-static) .hero-mascot { opacity: 0; }
-html:not(.js) .hero-mascot { display: none; }
-.js .hero-art.is-riding .hero-mascot { opacity: 1; transition: opacity .4s ease; }
+.hero-layer-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hero-mascot-hop { animation: mascot-hop .42s ease-in-out infinite; }
+html:not(.js) .hero-mascot, html:not(.js) .hero-plane { display: none; }
 
 /* Spark from the word in the headline */
 .burst-word { position: relative; display: inline-block; }
@@ -2981,7 +2983,7 @@ html:not(.js) .hero-mascot { display: none; }
 .burst-word.is-playing { animation: word-kick .7s ease-out .5s both; }
 .burst-word.is-playing .burst-spark { animation: spark .62s cubic-bezier(.3, .6, .4, 1) .62s both; }
 
-/* Pins and labels */
+/* Pins and labels (labels take turns, about two seconds each) */
 .hero-pin { position: absolute; left: var(--x); top: var(--y); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--primary); border: 3px solid var(--L-elevated); box-shadow: 0 2px 6px rgba(12, 26, 18, .25); }
 .hero-pin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; animation: pin-ring 2.6s ease-out infinite; animation-delay: calc(var(--i) * .45s); }
 .hero-pin-label { position: absolute; left: 50%; bottom: calc(100% + 10px); padding: 5px 11px; white-space: nowrap; border-radius: var(--radius-pill);
@@ -2993,44 +2995,58 @@ html:not(.js) .hero-mascot { display: none; }
 /* Before the first play, keep the layers out of sight so nothing flashes into place */
 .js .hero-art:not(.is-playing):not(.is-static) .hero-stage > * { visibility: hidden; }
 
-/* The build */
-.hero-art.is-playing .hl-track { -webkit-mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%);
+/* Opening: camera glide in three depths, islands dropping in */
+.hero-art.is-playing .hero-cam-back { animation: cam-back 3.6s cubic-bezier(.2, .65, .15, 1) both; }
+.hero-art.is-playing .hero-cam-mid { animation: cam-mid 3.6s cubic-bezier(.2, .65, .15, 1) both; }
+.hero-art.is-playing .hero-cam-front { animation: cam-front 3.6s cubic-bezier(.2, .65, .15, 1) both; }
+.hero-art.is-playing .hl-track, .hero-art.is-playing .hl-shadow-track { -webkit-mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%);
   -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: sweep 2.4s cubic-bezier(.45, .05, .35, 1) .9s both; }
-.hero-art.is-playing .hl-glow { opacity: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0 42%, #000 50%, transparent 58% 100%); mask-image: linear-gradient(90deg, transparent 0 42%, #000 50%, transparent 58% 100%);
-  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 150% 0; mask-position: 150% 0; animation: sweep 3.4s linear 3s infinite; }
-.hero-art.is-playing .hl-shade { animation: shade .9s ease-in calc(var(--d) * 1s) both; }
+.hero-art.is-playing .hl-shadow { animation: shadow-land .9s cubic-bezier(.5, 0, .9, .45) calc(var(--d) * 1s) both; }
 .hero-art.is-playing .hl-drop { animation: drop .9s calc(var(--d) * 1s) both; }
 .hero-art.is-playing .hl-dust { animation: dust .7s ease-out calc(var(--d) * 1s) both; }
-.hero-art.is-playing .hl-ship { animation: sail 1.8s cubic-bezier(.25, .6, .3, 1) 1.3s both, bob 4.2s ease-in-out 3.1s infinite; }
-.hero-art.is-playing .hl-plane { animation: fly 1.6s cubic-bezier(.2, .7, .2, 1) 1.6s both, plane-hover 6s ease-in-out 3.2s infinite; }
+.hero-art.is-playing .hl-ship { animation: sail-in 1.8s cubic-bezier(.25, .6, .3, 1) 1.3s both; }
 .hero-art.is-playing .hl-cart { animation: cart-pop .75s cubic-bezier(.34, 1.56, .64, 1) 2.7s both, cart-float 3s ease-in-out 3.45s infinite; }
-.hero-art.is-playing .hero-route-line { animation: fade-in .6s ease 3s both; }
 .hero-art.is-playing .hero-pin { animation: pop .5s var(--spring) calc(3s + var(--i) * .1s) both; }
+
+/* Living loop */
+.hero-art.is-playing .hero-drift { animation: drift 12s ease-in-out 3.6s infinite alternate; }
+.hero-art.is-playing .hl-ship-sail { animation: sail 16s ease-in-out 3.1s infinite; }
+.hero-art.is-playing .hl-ship-bob { animation: bob 3.6s ease-in-out 3.1s infinite; }
+.hero-art.is-playing .hl-smoke { animation: smoke 3.4s ease-out calc(var(--d) * 1s) infinite both; }
+.hero-art.is-playing .hl-glow { opacity: 1; -webkit-mask-image: linear-gradient(90deg, transparent 0 42%, #000 50%, transparent 58% 100%); mask-image: linear-gradient(90deg, transparent 0 42%, #000 50%, transparent 58% 100%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 150% 0; mask-position: 150% 0; animation: sweep 3.2s linear 3s infinite; }
 
 @keyframes word-kick { 0%, 100% { transform: none; } 30% { transform: scale(1.14) rotate(-4deg); color: var(--accent-text); } 60% { transform: scale(.95) rotate(2deg); color: var(--accent-text); } }
 @keyframes spark { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 12% { opacity: 1; } 55% { transform: translate(calc(var(--sx, 0px) * .5), calc(var(--sy, 0px) * .5 - 90px)) scale(1); } 100% { opacity: 0; transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(.35); } }
+@keyframes cam-back { from { transform: translate(2.03cqw, .96cqw) scale(1.11); } to { transform: none; } }
+@keyframes cam-mid { from { transform: translate(3cqw, 1.44cqw) scale(1.16); } to { transform: none; } }
+@keyframes cam-front { from { transform: translate(4.3cqw, 2.03cqw) scale(1.24); } to { transform: none; } }
+@keyframes drift { from { transform: none; } to { transform: translate(-.84cqw, -.48cqw) scale(1.012); } }
 @keyframes drop { 0% { opacity: 0; transform: translateY(-16cqw); animation-timing-function: cubic-bezier(.5, 0, .9, .45); } 14% { opacity: 1; } 66% { transform: translateY(0); animation-timing-function: ease-out; } 76% { transform: translateY(0) scale(1.035, .93); } 88% { transform: translateY(-.6cqw) scale(.99, 1.025); } 100% { opacity: 1; transform: none; } }
-@keyframes shade { 0% { opacity: 0; transform: scale(.3); } 66% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes shadow-land { 0% { opacity: 0; transform: scale(1.18); filter: blur(8px); } 66% { opacity: 1; transform: none; filter: none; } 100% { opacity: 1; transform: none; filter: none; } }
 @keyframes dust { 0% { opacity: 0; transform: scale(.35); } 8% { opacity: .85; transform: scale(.45); } 100% { opacity: 0; transform: scale(1.6); } }
 @keyframes sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
-@keyframes sail { from { opacity: 0; transform: translate(-19cqw, 4.2cqw); } to { opacity: 1; transform: none; } }
-@keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(.42cqw) rotate(.8deg); } }
-@keyframes fly { from { opacity: 0; transform: translate(-27.5cqw, 16.7cqw) rotate(-14deg) scale(.7); } to { opacity: 1; transform: none; } }
-@keyframes plane-hover { 0%, 100% { transform: none; } 50% { transform: translate(.96cqw, -.72cqw) rotate(-1.5deg); } }
+@keyframes sail-in { from { opacity: 0; transform: translate(-19cqw, 4.2cqw); } to { opacity: 1; transform: none; } }
+@keyframes sail { 0%, 100% { transform: none; } 25% { transform: translateX(2.63cqw); } 75% { transform: translateX(-2.63cqw); } }
+@keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(.36cqw) rotate(.9deg); } }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(0) scale(.35); } 15% { opacity: .75; } 100% { opacity: 0; transform: translateY(-5.4cqw) scale(1.7); } }
 @keyframes cart-pop { 0% { opacity: 0; transform: translateY(2.4cqw) scale(0); } 60% { opacity: 1; transform: scale(1.18); } 80% { transform: scale(.94); } 100% { opacity: 1; transform: none; } }
 @keyframes cart-float { 0%, 100% { transform: none; } 50% { transform: translateY(-.72cqw); } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: .8; } }
-@keyframes mascot-hop { 50% { transform: translateY(-7px); } }
+@keyframes mascot-hop { 50% { transform: translateY(-12px); } }
 @keyframes pin-ring { 0% { box-shadow: 0 0 0 0 rgba(240, 144, 112, .75); } 100% { box-shadow: 0 0 0 var(--ring, 16px) rgba(240, 144, 112, 0); } }
 
-/* Wide screens: let the picture run a little past the column so it feels bigger than the text */
-@media (min-width: 1200px) { .hero-art { width: 112%; } }
+@media (min-width: 1024px) {
+  .hero-art { width: calc(100% + min(120px, max(0px, (100vw - var(--container)) / 2) + var(--gutter) - 8px)); }
+  /* The Vietnamese headline runs longer ("mỗi đơn hàng." stays on one line), so it is set a little smaller to keep clear of the picture */
+  html[data-lang="vi"] .hero-split h1 { font-size: clamp(36px, 3.4vw, 43px); }
+}
 
 /* Tablet and phone: headline on top, centred as before, picture full width below */
 @media (max-width: 1023px) {
   .hero-split { grid-template-columns: 1fr; gap: 28px; }
   .hero-split .hero-eyebrow, .hero-split h1 { text-align: center; margin-left: auto; margin-right: auto; }
   .hero-split h1 { font-size: var(--fs-display); max-width: 13em; }
+  .hero-art { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
 }
 @media (max-width: 760px) {
   .hero-pin { --ring: 9px; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-width: 2px; }
