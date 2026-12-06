@@ -382,3 +382,88 @@
     document.body.removeChild(ta);
   }
 })();
+
+/* Home hero illustration: plays the layered build (CSS, started by .is-playing), aims the spark from the word
+   "happens" (VI "diễn ra") at the farm, then starts the mascot's ride and lights each stop's label as it passes.
+   Click the picture to replay. With reduced motion the finished picture shows, with every label. */
+(function () {
+  var art = document.querySelector('[data-hero-art]');
+  if (!art) return;
+  var svg = art.querySelector('svg');
+  var path = art.querySelector('#hero-route');
+  var motion = art.querySelector('animateMotion');
+  var mascot = art.querySelector('.hero-mascot');
+  var pins = Array.prototype.slice.call(art.querySelectorAll('.hero-pin'));
+  var words = Array.prototype.slice.call(document.querySelectorAll('[data-burst]'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduce || !path || !path.getTotalLength || !motion || !motion.beginElement) {
+    if (motion) motion.remove();
+    if (mascot) mascot.setAttribute('transform', 'translate(1455 575)');
+    art.classList.add('is-static');
+    return;
+  }
+
+  /* When does the mascot reach each pin? Nearest point on the route to every pin. */
+  var DUR = 10, TRAVEL = 0.85, RIDE_AT = 3300;
+  var total = path.getTotalLength();
+  var samples = [];
+  for (var s = 0; s <= 300; s++) { var pt = path.getPointAtLength(total * s / 300); samples.push([pt.x, pt.y, s / 300]); }
+  var stops = pins.map(function (pin) {
+    var x = parseFloat(pin.style.getPropertyValue('--x')) / 100 * 1672;
+    var y = parseFloat(pin.style.getPropertyValue('--y')) / 100 * 941;
+    var best = 0, bestD = Infinity;
+    samples.forEach(function (q) { var d = (q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y); if (d < bestD) { bestD = d; best = q[2]; } });
+    return best * TRAVEL * DUR;
+  });
+  var rideStart = null, current = -2;
+  (function tick() {
+    var next = -1;
+    if (rideStart !== null) {
+      var t = (svg.getCurrentTime() - rideStart) % DUR;
+      stops.forEach(function (at, i) { if (t + 0.2 >= at) next = i; });
+    }
+    if (next !== current) {
+      pins.forEach(function (pin, i) { pin.classList.toggle('is-active', i === next); });
+      current = next;
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* Aim the spark from the visible word at the farm (picture point 150,330) */
+  function aimSpark() {
+    var stage = art.getBoundingClientRect();
+    words.forEach(function (word) {
+      var spark = word.querySelector('.burst-spark');
+      if (!spark || word.offsetParent === null) return;
+      var r = word.getBoundingClientRect();
+      var tx = stage.left + stage.width * 150 / 1672, ty = stage.top + stage.height * 330 / 941;
+      spark.style.setProperty('--sx', Math.round(tx - (r.left + r.width / 2)) + 'px');
+      spark.style.setProperty('--sy', Math.round(ty - (r.top + r.height / 2)) + 'px');
+    });
+  }
+
+  var rideTimer = 0;
+  function play() {
+    clearTimeout(rideTimer);
+    rideStart = null;
+    try { motion.endElement(); } catch (e) {}
+    art.classList.remove('is-playing', 'is-riding');
+    words.forEach(function (w) { w.classList.remove('is-playing'); });
+    aimSpark();
+    void art.offsetWidth; // restart the CSS animations
+    art.classList.add('is-playing');
+    words.forEach(function (w) { w.classList.add('is-playing'); });
+    rideTimer = setTimeout(function () {
+      motion.beginElement();
+      rideStart = svg.getCurrentTime();
+      art.classList.add('is-riding');
+    }, RIDE_AT);
+  }
+
+  var imgs = Array.prototype.slice.call(art.querySelectorAll('img'));
+  Promise.all(imgs.map(function (img) { return img.decode ? img.decode().catch(function () {}) : Promise.resolve(); })
+    .concat(document.fonts && document.fonts.ready ? [document.fonts.ready] : []))
+    .then(function () { setTimeout(play, 200); });
+  art.addEventListener('click', play);
+})();

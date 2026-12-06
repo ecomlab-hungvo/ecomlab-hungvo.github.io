@@ -11,10 +11,64 @@ const page = {
 <Base {...page}>
 <main id="main" tabindex="-1">
   <section class="hero hero--home">
-    <div class="container">
-      <p class="eyebrow hero-eyebrow">Ecommerce, explained</p>
-      <h1 data-l="en">What happens behind <span class="mark">every order.</span></h1>
-      <h1 data-l="vi">Điều gì diễn ra phía sau <span class="mark">mỗi đơn hàng.</span></h1>
+    <div class="container hero-split">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">Ecommerce, explained</p>
+        <h1 data-l="en">What <span class="burst-word" data-burst>happens<span class="burst-spark" aria-hidden="true"></span></span> behind <span class="mark">every order.</span></h1>
+        <h1 data-l="vi">Điều gì <span class="burst-word" data-burst>diễn ra<span class="burst-spark" aria-hidden="true"></span></span> phía sau <span class="mark">mỗi đơn hàng.</span></h1>
+      </div>
+
+      <!-- Brand illustration as real layers (islands cut along their slab edges, free objects, roads, light).
+           On load: the word "happens" kicks and fires a spark at the farm, each island drops into place with a shadow,
+           a squash and a puff of dust, the roads light up, the ship sails in, the plane flies in, the cart pops,
+           light flows along the routes, and the box mascot rides from factory to shopper. Click to replay.
+           Layer boxes are in % of the original 1672x941 picture; motion distances are in cqw of the stage. -->
+      <figure class="hero-art" data-hero-art role="img"
+        aria-label="Illustration of a supply chain building itself: a farm, a factory, warehouses and a shop drop into place, a ship and a plane arrive, and a parcel travels to an online shopper."
+        data-aria-vi="Hình minh hoạ một chuỗi cung ứng tự dựng lên: trang trại, nhà máy, kho hàng và cửa hàng lần lượt đáp xuống, tàu và máy bay đến nơi, rồi kiện hàng đi tới người mua sắm online.">
+        <div class="hero-stage">
+            <img class="hl hl-track" src="/assets/img/hero/track.webp" alt="" width="1485" height="485" style="--l:0.419%;--t:18.597%;--w:88.816%;--h:51.541%">
+            <img class="hl hl-glow" src="/assets/img/hero/glow.webp" alt="" width="1631" height="772" style="--l:0.658%;--t:11.796%;--w:97.548%;--h:82.04%">
+            <span class="hl hl-shade" style="--l:0%;--t:42.614%;--w:17.943%;--h:7.439%;--d:0.85"></span>
+            <span class="hl hl-shade" style="--l:13.756%;--t:43.677%;--w:17.943%;--h:7.439%;--d:1.15"></span>
+            <span class="hl hl-shade" style="--l:25.718%;--t:48.884%;--w:27.512%;--h:9.564%;--d:1.45"></span>
+            <span class="hl hl-shade" style="--l:52.033%;--t:56.323%;--w:23.923%;--h:9.564%;--d:1.75"></span>
+            <span class="hl hl-shade" style="--l:54.426%;--t:85.016%;--w:43.062%;--h:12.752%;--d:2.05"></span>
+            <img class="hl hl-drop" src="/assets/img/hero/farm.webp" alt="" width="280" height="218" style="--l:0.658%;--t:23.804%;--w:16.746%;--h:23.167%;--d:0.85">
+            <img class="hl hl-drop" src="/assets/img/hero/factory.webp" alt="" width="293" height="258" style="--l:17.404%;--t:20.191%;--w:17.524%;--h:27.418%;--d:1.15">
+            <img class="hl hl-drop" src="/assets/img/hero/warehouse.webp" alt="" width="437" height="223" style="--l:26.794%;--t:33.156%;--w:26.136%;--h:23.698%;--d:1.45">
+            <img class="hl hl-drop" src="/assets/img/hero/fulfillment.webp" alt="" width="384" height="252" style="--l:52.512%;--t:37.194%;--w:22.967%;--h:26.78%;--d:1.75">
+            <img class="hl hl-drop" src="/assets/img/hero/customer.webp" alt="" width="762" height="533" style="--l:52.632%;--t:38.257%;--w:45.574%;--h:56.642%;--d:2.05">
+            <span class="hl hl-dust" style="--l:2.392%;--t:43.571%;--w:13.756%;--h:5.951%;--d:1.45"></span>
+            <span class="hl hl-dust" style="--l:16.148%;--t:44.633%;--w:13.756%;--h:5.951%;--d:1.75"></span>
+            <span class="hl hl-dust" style="--l:28.708%;--t:49.947%;--w:21.531%;--h:7.439%;--d:2.05"></span>
+            <span class="hl hl-dust" style="--l:53.828%;--t:57.386%;--w:19.737%;--h:7.439%;--d:2.35"></span>
+            <span class="hl hl-dust" style="--l:58.612%;--t:86.079%;--w:34.689%;--h:10.627%;--d:2.65"></span>
+            <img class="hl hl-ship" src="/assets/img/hero/ship.webp" alt="" width="322" height="153" style="--l:38.278%;--t:20.404%;--w:19.258%;--h:16.259%">
+            <img class="hl hl-plane" src="/assets/img/hero/plane.webp" alt="" width="214" height="84" style="--l:28.11%;--t:10.627%;--w:12.799%;--h:8.927%">
+            <img class="hl hl-cart" src="/assets/img/hero/cart.webp" alt="" width="107" height="134" style="--l:89.234%;--t:32.731%;--w:6.4%;--h:14.24%">
+            <svg class="hero-art-route" viewBox="0 0 1672 941" aria-hidden="true">
+              <path id="hero-route" class="hero-route-line" d="M380 205C520 110 690 130 800 190C900 245 990 290 1020 350C1050 420 1040 540 1075 600C1150 660 1360 640 1455 575"/>
+              <g class="hero-mascot">
+                <g class="hero-mascot-hop">
+                  <g transform="scale(.7)">
+                    <path d="M-14 -44v5M14 -44v5" stroke="#EDE5D5" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="-31" y="-98" width="62" height="54" rx="5" fill="#F09070" stroke="#0C1A12" stroke-width="2"/>
+                    <rect x="-7" y="-98" width="14" height="19" fill="#EDE5D5"/>
+                    <circle cx="-12" cy="-65" r="3.6" fill="#0C1A12"/><circle cx="12" cy="-65" r="3.6" fill="#0C1A12"/>
+                    <path d="M-6 -58q6 5 12 0" fill="none" stroke="#0C1A12" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </g>
+                <animateMotion begin="indefinite" dur="10s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"><mpath href="#hero-route"/></animateMotion>
+              </g>
+            </svg>
+            <span class="hero-pin" style="--x:22.7%;--y:21.8%;--i:0"><span class="hero-pin-label"><span data-l="en">Factory</span><span data-l="vi">Nhà máy</span></span></span>
+            <span class="hero-pin" style="--x:47.8%;--y:20.2%;--i:1"><span class="hero-pin-label"><span data-l="en">Freight</span><span data-l="vi">Vận chuyển</span></span></span>
+            <span class="hero-pin" style="--x:61%;--y:37.2%;--i:2"><span class="hero-pin-label"><span data-l="en">Fulfillment</span><span data-l="vi">Kho fulfillment</span></span></span>
+            <span class="hero-pin" style="--x:64.3%;--y:63.8%;--i:3"><span class="hero-pin-label"><span data-l="en">Last mile</span><span data-l="vi">Giao hàng</span></span></span>
+            <span class="hero-pin" style="--x:87%;--y:59.5%;--i:4"><span class="hero-pin-label"><span data-l="en">Customer</span><span data-l="vi">Khách hàng</span></span></span>
+        </div>
+      </figure>
     </div>
   </section>
 
