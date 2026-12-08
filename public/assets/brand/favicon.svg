@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ecom LAB">
+  <rect width="64" height="64" rx="12" fill="#E2622D"/>
+  <g transform="translate(10.5 12)">
+    <path d="M 20 7 A 14 14 0 1 0 34 21" fill="none" stroke="#111111" stroke-width="8.5"/>
+    <polygon points="26,23 42,23 34,10" fill="#111111"/>
+  </g>
+</svg>

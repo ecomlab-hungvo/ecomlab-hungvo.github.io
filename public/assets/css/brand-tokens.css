@@ -1,0 +1,105 @@
+/* =========================================================
+   Ecom LAB brand tokens (Option B: Black · Container Orange · White).
+   Copied 2026-12-08 from 03-website/ecomlab-brand-kit/brand-tokens.css: the colour, type, spacing and shape
+   tokens, the logo, tape, highlight and callout. Its Base, Buttons, Cards and Tables rules are left out because
+   the site already has its own rules for those classes (.btn, .card, .section, .label, table) in style.css,
+   which maps its tokens onto these colours. Fonts load in Base.astro.
+   ========================================================= */
+
+:root {
+  /* Core colours (60 : 30 : 10 = white : black : orange) */
+  --color-white: #FFFFFF;        /* page background */
+  --color-black: #111111;        /* text, logo, primary buttons */
+  --color-orange: #E2622D;       /* Container Orange: logo loop, tape, fills, large text only */
+
+  /* Supporting */
+  --color-orange-ink: #B54A1F;   /* orange TEXT and links on white; buttons with white text */
+  --color-orange-tint: #F6CDB9;  /* highlighter behind black text */
+  --color-orange-wash: #FCEEE7;  /* "key takeaway" callout background */
+  --color-grey-700: #44464A;     /* secondary text */
+  --color-grey-500: #8A8D91;     /* chart lines, disabled; NOT for small text */
+  --color-grey-300: #DADAD6;     /* borders, dividers */
+  --color-grey-100: #F5F5F3;     /* section / card surface */
+  --color-info: #2F5D8A;         /* data, charts, "note" labels */
+
+  /* Chart series order */
+  --chart-1: var(--color-black);
+  --chart-2: var(--color-orange);
+  --chart-3: var(--color-info);
+  --chart-4: var(--color-grey-500);
+  --chart-5: var(--color-orange-tint);
+
+  /* Type */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-display: clamp(36px, 5vw, 56px);
+  --fs-h1: clamp(30px, 4vw, 40px);
+  --fs-h2: clamp(24px, 3vw, 28px);
+  --fs-h3: 20px;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+
+  /* Spacing (8-point) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+
+  /* Shape */
+  --radius-sm: 8px;    /* buttons, inputs */
+  --radius-md: 14px;   /* cards, callouts */
+  --border: 1px solid var(--color-grey-300);
+
+  /* Layout */
+  --max-width: 1120px;
+  --reading-width: 720px;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 28px;               /* header size; use .logo--lg / .logo--xl for hero */
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--color-black);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo:hover { color: var(--color-black); }
+.logo--lg { font-size: 56px; }
+.logo--xl { font-size: 88px; }
+.logo__o { width: 0.8em; height: 0.74em; margin: 0 0.03em; overflow: visible; }
+.logo__o path { fill: none; stroke: var(--color-orange); stroke-width: 8.5; }
+.logo__o polygon { fill: var(--color-orange); }
+.logo--reversed, .logo--reversed:hover { color: var(--color-white); }
+
+.logo-lockup { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.15em; }
+
+/* ---------- Tape (packing-tape label) ---------- */
+.tape {
+  display: inline-block;
+  background: var(--color-orange);
+  color: var(--color-black);           /* UI use: black text passes contrast */
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: 1;
+  padding: 7px 18px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%, 100% 100%, 0 100%, 6px 75%, 0 50%, 6px 25%);
+}
+.tape--logo { color: var(--color-white); }   /* ONLY inside the logo lockup (logotypes are exempt from contrast rules) */
+.logo-lockup .tape { font-size: max(11px, 0.17em); }    /* scales with the lockup, never below 11px */
+
+/* ---------- Learning content ---------- */
+.highlight { background: var(--color-orange-tint); padding: 0 0.15em; }
+
+.callout { border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin: var(--space-5) 0; }
+.callout .label { display: block; margin-bottom: var(--space-2); }
+.callout--takeaway { background: var(--color-orange-wash); }
+.callout--takeaway .label { color: var(--color-orange-ink); }
+.callout--note { background: var(--color-grey-100); }
+.callout--note .label { color: var(--color-info); }
+
