@@ -112,7 +112,7 @@ Page-level patterns already in the site (cards, receipt, timeline, filter, dark 
 
 ## Theme
 
-Brand v1 since 2026-12-08 (`../BRAND.md`, kit in `../ecomlab-brand-kit/`): white page, black text, Container Orange accent, ECOM LAB logo with the loop-arrow O, Be Vietnam Pro 800 headings (no Fraunces). Raw brand colours are in `public/assets/css/brand-tokens.css` (loaded before `style.css`). One white background; sections with `data-flip` turn the page black while on screen (home cards, About experience, course part list). Light/dark switch in the header (`ecomlab-theme`), off on lesson pages (`data-no-dark`) so recordings look the same. Colours come from tokens at the end of `style.css`; use `--surface`, `--text-primary`, `--border`, `--accent-text`, never raw colours.
+Brand v1 since 2026-12-08 (`../BRAND.md`, kit in `../ecomlab-brand-kit/`): white page, black text, Container Orange accent, ECOM LAB logo with the loop-arrow O, Be Vietnam Pro 800 headings (no Fraunces). Raw brand colours are in `public/assets/css/brand-tokens.css` (loaded before `style.css`). Plain white background on every page (the dot map was removed 2026-12-09); the home hero has a faint isometric floor grid (`.hl-floor`, 2:1 angle like the picture) that fades out before the headline. Sections with `data-flip` turn the page black while on screen (home cards, About experience, course part list). Light/dark switch in the header (`ecomlab-theme`), off on lesson pages (`data-no-dark`) so recordings look the same. Colours come from tokens at the end of `style.css`; use `--surface`, `--text-primary`, `--border`, `--accent-text`, never raw colours.
 
 ## Commands
 

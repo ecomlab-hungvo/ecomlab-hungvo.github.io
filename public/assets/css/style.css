@@ -2782,17 +2782,9 @@ body {
   --border-control: color-mix(in oklab, var(--L-control), var(--D-control) var(--t));
   --accent-text: color-mix(in oklab, var(--L-accent), var(--D-accent) var(--t));
   --step-active: color-mix(in oklab, var(--L-step), var(--D-step) var(--t));
-  --dot: color-mix(in srgb, rgba(17, 17, 17, .30), rgba(255, 255, 255, .22) var(--t));
 }
 html:not([data-no-dark]) .band--sunken { background: transparent; }
 
-/* Background: map dots, faint shipping routes, paper grain */
-.bg-field { position: fixed; inset: -24px; z-index: -2; pointer-events: none; will-change: transform; transition: transform .6s var(--ease); }
-.bg-dots { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.6px); background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 20%, #000 35%, transparent 85%); mask-image: radial-gradient(120% 90% at 50% 20%, #000 35%, transparent 85%); }
-.bg-routes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(.32 + var(--flip) * .18); }
-.bg-routes path { fill: none; stroke: #E2622D; stroke-width: 1.4; stroke-dasharray: 2 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.bg-routes circle { fill: #E2622D; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: calc(.07 + var(--flip) * .05); mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
 .bg-glow { position: fixed; left: 0; top: 0; z-index: -1; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; pointer-events: none;
@@ -2833,7 +2825,7 @@ html[data-no-dark] .theme-toggle { display: none; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23F6CDB9' d='M4 21 C40 17 92 20 140 16.5 C166 15 186 17.5 197 15 C195 21 198 26 195.5 30 C197 33 195 36 196 38 C150 39.5 102 36.5 56 38.5 C34 39.5 16 37.5 3 39 C5.5 34 2 29 4.5 25.5 C3 24 3.5 22.5 4 21Z'/%3E%3C/svg%3E") no-repeat 0 70% / 100% 78%;
   color: inherit;
 }
-.on-dark .mark { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23E2622D' fill-opacity='.8' d='M4 21 C40 17 92 20 140 16.5 C166 15 186 17.5 197 15 C195 21 198 26 195.5 30 C197 33 195 36 196 38 C150 39.5 102 36.5 56 38.5 C34 39.5 16 37.5 3 39 C5.5 34 2 29 4.5 25.5 C3 24 3.5 22.5 4 21Z'/%3E%3C/svg%3E"); }
+.on-dark .mark, html[data-theme="dark"] .mark { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath fill='%23E2622D' fill-opacity='.8' d='M4 21 C40 17 92 20 140 16.5 C166 15 186 17.5 197 15 C195 21 198 26 195.5 30 C197 33 195 36 196 38 C150 39.5 102 36.5 56 38.5 C34 39.5 16 37.5 3 39 C5.5 34 2 29 4.5 25.5 C3 24 3.5 22.5 4 21Z'/%3E%3C/svg%3E"); }
 .js .mark { background-size: 0% 78%; transition: background-size .8s var(--ease) .15s; }
 .js .mark.is-marked { background-size: 100% 78%; }
 .js .on-dark h1 .mark { animation: none; }
@@ -2863,7 +2855,6 @@ a.lcard:hover .lcard-ico { transform: rotate(-10deg) scale(1.12); }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .bg-glow { display: none; }
-  .bg-field { transition: none; transform: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .mark { background-size: 100% 78%; transition: none; }
@@ -2967,6 +2958,17 @@ a.lcard:hover .lcard-ico { transform: rotate(-10deg) scale(1.12); }
 .hero-stage { position: relative; aspect-ratio: 1672 / 941; container-type: inline-size; }
 .hero-drift, .hero-cam { position: absolute; inset: 0; }
 .hero-cam { transform-origin: 22.7% 35.07%; }
+/* Isometric floor (2026-12-09): hairlines at the picture's own 2:1 angle, like a warehouse floor seen from above.
+   They sit under the shadows, fade out well before the headline, and scale with the picture. */
+.hl-floor { position: absolute; left: -10%; top: -14%; width: 120%; height: 134%; pointer-events: none;
+  -webkit-mask-image: radial-gradient(50% 46% at 52% 50%, #000 0 35%, rgba(0, 0, 0, .45) 65%, transparent 100%);
+  mask-image: radial-gradient(50% 46% at 52% 50%, #000 0 35%, rgba(0, 0, 0, .45) 65%, transparent 100%); }
+.hl-floor svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+.hl-floor path { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero-art.is-playing .hl-floor { animation: floor-in 1.4s var(--ease) both; }
+@keyframes floor-in { from { opacity: 0; transform: scale(.94); } }
+@media (max-width: 760px) { .hl-floor { opacity: .6; } .hero-art.is-playing .hl-floor { animation-name: floor-in-sm; } }
+@keyframes floor-in-sm { from { opacity: 0; transform: scale(.94); } to { opacity: .6; } }
 .hl { position: absolute; left: var(--l); top: var(--t); width: var(--w); height: var(--h); max-width: none; }
 img.hl { display: block; }
 .hl-dust, .hl-smoke { border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)); opacity: 0; }
