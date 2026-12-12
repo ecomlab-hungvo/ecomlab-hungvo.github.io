@@ -39,7 +39,7 @@
 
   "receipt": [
     { "icon": "list", "label": { "en": "Lessons", "vi": "Số bài" }, "value": { "en": "3 lessons · 12 parts", "vi": "3 bài · 12 phần" } },
-    { "icon": "live", "label": { "en": "Video", "vi": "Video" }, "value": { "en": "About 2 hours", "vi": "Khoảng 2 giờ" } },
+    { "icon": "live", "label": { "en": "Video", "vi": "Video" }, "value": { "en": "In production", "vi": "Đang quay" } },
     { "icon": "pen", "label": { "en": "Practice", "vi": "Thực hành" }, "value": { "en": "Every part", "vi": "Mỗi phần" } },
     { "icon": "book", "label": { "en": "Languages", "vi": "Ngôn ngữ" }, "value": { "en": "VI / EN", "vi": "VI / EN" }, "plain": true },
     { "icon": "check", "label": { "en": "Sign-up", "vi": "Đăng ký" }, "value": { "en": "None needed", "vi": "Không cần" } }
@@ -50,7 +50,7 @@
     "title": { "en": "Four things in each box.", "vi": "Bốn thứ trong mỗi kiện hàng." },
     "tag": { "en": "1 part = 1 parcel", "vi": "1 phần học = 1 kiện hàng" },
     "items": [
-      { "icon": "live", "title": { "en": "A short video", "vi": "Một video ngắn" }, "text": { "en": "On YouTube, inside the lesson.", "vi": "Trên YouTube, ngay trong bài." } },
+      { "icon": "live", "title": { "en": "A short video", "vi": "Một video ngắn" }, "text": { "en": "Coming soon on YouTube, inside the lesson.", "vi": "Sắp có trên YouTube, ngay trong bài." } },
       { "icon": "chart", "title": { "en": "Visual slides", "vi": "Slide trực quan" }, "text": { "en": "Each idea as a chart or diagram.", "vi": "Mỗi ý là một biểu đồ hay sơ đồ." } },
       { "icon": "list", "title": { "en": "Key takeaways", "vi": "Ý chính" }, "text": { "en": "What to remember, in a few lines.", "vi": "Điều cần nhớ, gói trong vài dòng." } },
       { "icon": "pen", "title": { "en": "A practice task", "vi": "Bài thực hành" }, "text": { "en": "One small job to try right away.", "vi": "Một việc nhỏ để làm thử ngay." } }
@@ -60,7 +60,7 @@
   "stats": [
     { "value": "3", "label": { "en": "lessons", "vi": "bài học" } },
     { "value": "12", "label": { "en": "short parts", "vi": "phần ngắn" } },
-    { "value": "~2", "label": { "en": "hours of video", "vi": "giờ video" } },
+    { "value": "~2", "label": { "en": "hours to learn", "vi": "giờ học" } },
     { "value": "1", "label": { "en": "final project", "vi": "dự án cuối khoá" } }
   ],
 

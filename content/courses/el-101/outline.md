@@ -19,3 +19,5 @@ The parts do not follow the standard lesson structure yet (see CLAUDE.md).
 | 3. Profit simulation | 3.3 Stress test and decide | `lessons/12-stress-test-and-decide.mdx` | See how fragile the profit is, then write a one-page go, stop or rework decision. | 10 |
 
 Total: 129 minutes.
+
+TODO: restore video wording when the videos are live.

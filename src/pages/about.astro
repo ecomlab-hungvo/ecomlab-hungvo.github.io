@@ -7,6 +7,8 @@ const page = {
   "descVi": "Hùng Võ làm chuỗi cung ứng và thương mại điện tử từ năm 2018, tại Decathlon, Castrol, một công ty thương mại điện tử Mỹ và Shopee. Kinh nghiệm, liên hệ và góp ý.",
   "path": "about.html"
 };
+// Shown again when all 4 results are filled in.
+const showResults = false;
 ---
 <Base {...page} after={["data"]}>
 <main id="main" tabindex="-1">
@@ -68,13 +70,14 @@ const page = {
           </ol>
         </div>
       </div>
-      <!-- One measurable result per work role. Replace each TODO with a real number. -->
-      <ul class="results" data-reveal>
+      <!-- One measurable result per work role. Replace each TODO with a real number.
+           Shown again when all 4 results are filled in (set showResults to true at the top). -->
+      {showResults && <ul class="results" data-reveal>
         <li class="r" style="--i:0"><span class="results-who"><b>Decathlon</b><span>Production Planning</span></span><span class="results-what todo">[TODO: result]</span></li>
         <li class="r" style="--i:1"><span class="results-who"><b>Castrol</b><span>Supply Planning</span></span><span class="results-what todo">[TODO: result]</span></li>
         <li class="r" style="--i:2"><span class="results-who"><b>US e-commerce LLC</b><span>New Product Development Planning</span></span><span class="results-what todo">[TODO: result]</span></li>
         <li class="r" style="--i:3"><span class="results-who"><b>Shopee</b><span>Supply Chain Strategy</span></span><span class="results-what todo">[TODO: result]</span></li>
-      </ul>
+      </ul>}
     </div>
   </section>
 

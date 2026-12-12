@@ -1,7 +1,31 @@
 [
   {
-    "title_vi": "Dự báo nhu cầu với 4 phương pháp (mẫu)",
-    "title_en": "Demand forecast with 4 methods (template)",
+    "title_vi": "Cách mình lọc ý tưởng sản phẩm trước khi đặt mẫu",
+    "title_en": "How I sort product ideas before buying samples",
+    "mark_en": "sort product ideas",
+    "mark_vi": "lọc ý tưởng sản phẩm",
+    "summary_vi": "Hai bộ lọc để phân loại ý tưởng sản phẩm trước khi đặt mẫu: quy mô thị trường, kích thước và cân nặng. Ghép lại thành 4 nhóm từ blue đến red ocean, kèm việc nên làm tiếp cho từng nhóm.",
+    "summary_en": "Two filters to sort product ideas before you buy samples: market size, and size and weight. Together they give 4 classes from blue to red ocean, with the next move for each.",
+    "topic": "Ecommerce",
+    "type": "Slides",
+    "url": "https://docs.google.com/presentation/d/1KPoYDffijEy-zgJcXCrLXPMs9YB8hffINg5kCGCEeKU/edit?slide=id.p1#slide=id.p1"
+  },
+  {
+    "title_vi": "Cách mình biến dự báo thành đơn đặt hàng theo kho và container",
+    "title_en": "How I turn a forecast into orders by warehouse and container",
+    "mark_en": "into orders",
+    "mark_vi": "đơn đặt hàng",
+    "summary_vi": "Biến dự báo 12 tháng, tồn kho và PO đang về thành số lượng cần đặt cho từng SKU và từng kho, rồi gom theo nhà cung cấp và container. Dữ liệu mẫu, không phải số liệu thật.",
+    "summary_en": "Turn a 12-month forecast, stock on hand and open POs into order quantities per SKU and warehouse, then group them by vendor and container. Sample data, not real figures.",
+    "topic": "Supply chain",
+    "type": "Template",
+    "url": "https://docs.google.com/spreadsheets/d/1UDofsl2wdUd0BDGB7sAQTn8Zd9b4u1AmwUFzFgAiwPQ/edit?gid=185526626#gid=185526626"
+  },
+  {
+    "title_vi": "Cách mình chọn cách dự báo cho từng SKU",
+    "title_en": "How I pick a forecast method for each SKU",
+    "mark_en": "forecast method",
+    "mark_vi": "cách dự báo",
     "summary_vi": "Chạy 4 cách dự báo cho từng SKU: trung bình động, san bằng mũ, Holt và Winter. Bảng đo độ sai số và chọn cách chính xác nhất cho từng mã. Dữ liệu mẫu, không phải số liệu thật.",
     "summary_en": "Run 4 forecasting methods on every SKU: moving average, exponential smoothing, Holt and Winter. The sheet measures the error and picks the most accurate one for each SKU. Sample data, not real figures.",
     "topic": "Supply chain",
@@ -9,8 +33,10 @@
     "url": "https://docs.google.com/spreadsheets/d/1Qqz4aaOAUHcnvIme4-3h-MUEd0pmVenJreFw8izpCWE/edit?gid=5#gid=5"
   },
   {
-    "title_vi": "Quản lý tồn kho theo ABC-XYZ (mẫu)",
-    "title_en": "ABC-XYZ inventory manager (template)",
+    "title_vi": "Cách mình quyết mã nào nhập thêm, mã nào xả",
+    "title_en": "How I decide what to reorder and what to clear",
+    "mark_en": "reorder",
+    "mark_vi": "nhập thêm",
     "summary_vi": "Chia SKU theo doanh số (ABC) và độ ổn định của nhu cầu (XYZ). Bảng chỉ ra mã nào cần đặt thêm, mã nào đang tồn quá nhiều, và cách xử lý từng nhóm.",
     "summary_en": "Sort your SKUs by sales volume (ABC) and how steady demand is (XYZ). The sheet shows what to reorder, what is overstocked, and what to do with each group.",
     "topic": "Supply chain",
@@ -18,8 +44,10 @@
     "url": "https://docs.google.com/spreadsheets/d/1DsAB_er0O8NwzaY_Khay2GGRa4n8T4CmmOt0HojqZdI/edit?gid=2#gid=2"
   },
   {
-    "title_vi": "Bảng theo dõi dự án phát triển sản phẩm mới (NPD)",
-    "title_en": "NPD project tracker",
+    "title_vi": "Cách mình đưa sản phẩm mới từ ý tưởng đến lúc bán",
+    "title_en": "How I take a new product from idea to launch",
+    "mark_en": "idea to launch",
+    "mark_vi": "ý tưởng đến lúc bán",
     "summary_vi": "Đưa một sản phẩm mới đi qua 5 giai đoạn, từ tìm ý tưởng đến ra mắt. Nhập ngày bắt đầu, đánh dấu từng việc, và bảng tự tính tiến độ, ngày ra mắt và chi phí.",
     "summary_en": "Take a new product through 5 stages, from finding ideas to launch. Enter a start date, tick off each task, and the sheet works out progress, launch date and cost.",
     "topic": "Supply chain",
@@ -27,8 +55,10 @@
     "url": "https://docs.google.com/spreadsheets/d/1tUd7JjevqB5Oc07d74yKCCyi-0kKRLBaAuwahAjI3yk/edit?gid=1#gid=1"
   },
   {
-    "title_vi": "Checklist hằng ngày cho Amazon: FBA & FBM",
-    "title_en": "Amazon daily checklist: FBA & FBM",
+    "title_vi": "Mỗi sáng mình kiểm tra gì trên Amazon",
+    "title_en": "What I check on Amazon every morning",
+    "mark_en": "every morning",
+    "mark_vi": "Mỗi sáng",
     "summary_vi": "Mỗi sáng đi hết danh sách kiểm tra theo thứ tự. Gặp vấn đề thì làm theo hướng xử lý và ghi vào nhật ký sự cố. Thứ Sáu và ngày sale có thêm danh sách riêng.",
     "summary_en": "Go down the daily checks in order every morning. Found a problem? Follow the fix and log it in the issue log. Fridays and deal days get their own extra list.",
     "topic": "Ecommerce",
@@ -36,8 +66,10 @@
     "url": "https://app.notion.com/p/Amazon-Daily-Checklist-FBA-FBM-4272812cc11b81139307e75944f4384d"
   },
   {
-    "title_vi": "Ghi chú học tập: Slide theo phong cách tư vấn",
-    "title_en": "Study notes: Slide decks in the consulting style",
+    "title_vi": "Những gì mình học được khi làm slide kiểu tư vấn",
+    "title_en": "What I learned about building consulting-style decks",
+    "mark_en": "consulting-style decks",
+    "mark_vi": "slide kiểu tư vấn",
     "summary_vi": "Làm một bộ slide kiểu tư vấn qua ba bước: chốt mạch câu chuyện, dựng từng slide, rồi trình bày với slide là công cụ hỗ trợ.",
     "summary_en": "Build a consulting-style deck in three steps: draft the storyline, build the slides, then present with the deck as support.",
     "topic": "Career",

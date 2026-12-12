@@ -12,6 +12,14 @@
   function both(en, vi) {
     return '<span data-l="en">' + esc(en) + '</span><span data-l="vi">' + esc(vi || en) + '</span>';
   }
+  // Title with the hand-drawn highlighter on one keyword (mark_en / mark_vi in the JSON; must be part of the title)
+  function marked(title, mark) {
+    var t = esc(title), m = esc(mark || ''), i = m ? t.indexOf(m) : -1;
+    return i < 0 ? t : t.slice(0, i) + '<span class="mark">' + m + '</span>' + t.slice(i + m.length);
+  }
+  function bothMarked(r) {
+    return '<span data-l="en">' + marked(r.title_en, r.mark_en) + '</span><span data-l="vi">' + marked(r.title_vi || r.title_en, r.title_vi ? r.mark_vi : r.mark_en) + '</span>';
+  }
   function load(file) {
     return fetch(file, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(file + ' ' + r.status);
@@ -64,7 +72,7 @@
     var rEmpty = rWrap.querySelector('[data-resources-empty]');
     var rFilter = rWrap.querySelector('[data-resources-filter]');
     var TOPICS = { 'Supply chain': 'Chuỗi cung ứng', 'Ecommerce': 'Thương mại điện tử', 'Career': 'Sự nghiệp' };
-    var TYPES = { 'Template': 'Mẫu', 'Checklist': 'Checklist', 'Article': 'Bài viết' };
+    var TYPES = { 'Template': 'Mẫu', 'Checklist': 'Checklist', 'Article': 'Bài viết', 'Slides': 'Slide' };
     var items = [];
     var topic = 'all';
 
@@ -74,11 +82,19 @@
         return '<li><a class="res-card" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
           '<span class="res-top"><span class="res-tag">' + both(r.topic, TOPICS[r.topic]) + '</span>' +
           '<span class="res-type">' + both(r.type, TYPES[r.type]) + '</span></span>' +
-          '<h2 class="res-h">' + both(r.title_en, r.title_vi) + '</h2>' +
+          '<h2 class="res-h">' + bothMarked(r) + '</h2>' +
           '<p class="res-p">' + both(r.summary_en, r.summary_vi) + '</p>' +
-          '<span class="res-out">' + (/docs\.google\.com\/spreadsheets/.test(r.url) ? 'Google Sheets' : 'Notion') + ' <span aria-hidden="true">&#8599;</span><span class="sr-only">' + both('(opens in a new tab)', '(mở trong thẻ mới)') + '</span></span>' +
+          '<span class="res-out">' + (/docs\.google\.com\/spreadsheets/.test(r.url) ? 'Google Sheets' : /docs\.google\.com\/presentation/.test(r.url) ? 'Google Slides' : 'Notion') + ' <span aria-hidden="true">&#8599;</span><span class="sr-only">' + both('(opens in a new tab)', '(mở trong thẻ mới)') + '</span></span>' +
           '</a></li>';
       }).join('');
+      // The cards come in after theme.js set up the highlighter, so sweep these marks in here
+      var newMarks = rList.querySelectorAll('.mark');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var mo = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-marked'); mo.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        newMarks.forEach(function (m) { mo.observe(m); });
+      } else newMarks.forEach(function (m) { m.classList.add('is-marked'); });
       rFilter.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.dataset.topic === topic));
       });

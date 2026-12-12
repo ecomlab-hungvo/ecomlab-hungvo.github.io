@@ -7,6 +7,8 @@ const { course, lessons } = Astro.props;
 const c = course.data;
 const pad = (n: number) => String(n).padStart(2, '0');
 const first = lessons[0];
+// A material shows only once it has a link; entries without href stay in course.json and come back when a link is added.
+const materials = c.materials.filter(m => m.href && m.link);
 ---
 <main id="main" tabindex="-1">
   <section class="page-hero">
@@ -111,16 +113,14 @@ const first = lessons[0];
 
   <section class="band band--sunken">
     <div class="container">
-      {c.materials.length > 0 && <>
+      {materials.length > 0 && <>
         <div class="section-head"><div>
           <p class="eyebrow"><span data-l="en">Course materials</span><span data-l="vi">Tài liệu khoá học</span></p>
           <h2><span data-l="en">Use these as you learn</span><span data-l="vi">Dùng khi bạn học</span></h2>
         </div></div>
         <ul class="results mats">
-          {c.materials.map(m => (
-            <li><span class="results-who"><b><T en={m.title.en} vi={m.title.vi} /></b><span>{m.plain_where ? m.where.en : <T en={m.where.en} vi={m.where.vi} />}</span></span>{m.href && m.link
-              ? <a class="results-what" href={m.href}><T en={m.link.en} vi={m.link.vi} /> &rarr;</a>
-              : <span class="results-what todo">{m.todo ?? '[TODO: link]'}</span>}</li>
+          {materials.map(m => (
+            <li><span class="results-who"><b><T en={m.title.en} vi={m.title.vi} /></b><span>{m.plain_where ? m.where.en : <T en={m.where.en} vi={m.where.vi} />}</span></span><a class="results-what" href={m.href}><T en={m.link.en} vi={m.link.vi} /> &rarr;</a></li>
           ))}
         </ul>
       </>}

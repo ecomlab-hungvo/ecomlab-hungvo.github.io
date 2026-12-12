@@ -15,6 +15,8 @@ const isCoursePage = (p: string) => /^(course|lesson-)|^courses\//.test(p);
 const words = fs.readFileSync('tests/confidential-words.txt', 'utf8').split('\n')
   .map(w => w.trim()).filter(w => w && !w.startsWith('#'));
 const SCREENS = !!process.env.SCREENS;
+// scripts/with-drafts.mjs leaves this marker; the live build (npm run build) wipes dist/ and has none.
+const DRAFTS_BUILD = fs.existsSync(path.join(DIST, '.drafts-build'));
 
 async function open(page: Page, url: string, lang: 'en' | 'vi') {
   await page.addInitScript(l => { try { localStorage.setItem('ecomlab-lang', l); localStorage.setItem('ecomlab-theme', 'light'); } catch (e) {} }, lang);
@@ -53,6 +55,12 @@ for (const url of pages) {
         }));
         expect(counts.en, 'EN and VI blocks should pair up').toBe(counts.vi);
         expect(counts.emptyVi + counts.emptyEn, 'empty translation').toBe(0);
+
+        // Live build: no visible "[TODO" text on any page (review builds with drafts may still show them)
+        if (!DRAFTS_BUILD) {
+          const visibleTodos = [...(await page.evaluate(() => document.body.innerText)).matchAll(/\[TODO[^\]\n]{0,60}\]?/g)].map(m => m[0]);
+          expect(visibleTodos, 'visible [TODO text on the live site').toEqual([]);
+        }
 
         if (SCREENS) await page.screenshot({ path: `test-results/screens/${url.replace(/\//g, '__')}-${width}-${lang}.png`, fullPage: true });
         expect(errors, 'console errors').toEqual([]);
